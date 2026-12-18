@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쌤의 하루칸 · 바탕화면 달력 & 할 일 메모지</title>
+<meta name="description" content="바탕화면에 붙여 쓰는 선생님용 달력과 메모지. 날짜별 메모, 줄마다 할 일, 다가오는 할 일, 계절 테마. Windows 10·11 무료.">
+<meta property="og:title" content="쌤의 하루칸 · 바탕화면 달력 & 할 일 메모지">
+<meta property="og:description" content="날짜별 메모 · 줄마다 할 일 · 계절 테마 · Windows 10·11 무료">
+<meta property="og:image" content="img/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root { --ink:#1E3A66; --blue:#2F6FDB; --paper:#F4F8FF; --grid:#DFE8F8; --red:#C8262C; --sub:#5A6B86; --card:#fff; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); font-family:"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size:24px 24px; -webkit-font-smoothing:antialiased; line-height:1.6; }
+a { color:inherit; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
+nav { position:sticky; top:0; z-index:10; background:rgba(244,248,255,.86); backdrop-filter:blur(8px); border-bottom:1.5px solid var(--grid); }
+nav .wrap { display:flex; align-items:center; gap:18px; height:62px; }
+.logo { display:flex; align-items:center; gap:9px; font-weight:900; font-size:19px; text-decoration:none; letter-spacing:-.03em; }
+.logo img { width:34px; height:34px; }
+nav .links { display:flex; gap:18px; margin-left:auto; font-size:14.5px; font-weight:600; color:var(--sub); }
+nav .links a { text-decoration:none; } nav .links a:hover { color:var(--blue); }
+.btn { display:inline-flex; align-items:center; gap:8px; border-radius:12px; padding:12px 20px; font-weight:800; font-size:15.5px; text-decoration:none; border:2px solid var(--ink); background:#fff; color:var(--ink); transition:transform .12s, box-shadow .12s; box-shadow:3px 3px 0 var(--ink); }
+.btn:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--ink); }
+.btn.pri { background:var(--blue); color:#fff; }
+.btn.sm { padding:7px 13px; font-size:13.5px; box-shadow:2px 2px 0 var(--ink); border-radius:10px; }
+.stamp { display:inline-block; white-space:nowrap; color:var(--red); border:3px double var(--red); border-radius:7px; padding:2px 10px; font-weight:900; transform:rotate(-8deg); font-size:14px; background:rgba(255,255,255,.6); letter-spacing:.01em; }
+
+/* hero */
+.hero { padding:64px 0 40px; }
+.hero .wrap { display:grid; grid-template-columns:1fr 1.15fr; gap:40px; align-items:center; }
+.kicker { display:inline-block; background:#fff; border:1.5px solid var(--ink); border-radius:999px; padding:4px 13px; font-size:13px; font-weight:800; color:var(--blue); }
+h1 { font-size:54px; line-height:1.14; margin:18px 0 14px; letter-spacing:-.045em; font-weight:900; }
+h1 em { font-style:normal; color:var(--blue); background:linear-gradient(transparent 62%, #FFE45C 62%); }
+.lead { font-size:18px; color:var(--sub); margin:0 0 26px; }
+.cta { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.meta { margin-top:18px; display:flex; gap:14px; flex-wrap:wrap; font-size:13.5px; color:var(--sub); font-weight:600; }
+.meta span::before { content:"✓ "; color:var(--blue); font-weight:900; }
+.desk { position:relative; border-radius:20px; padding:34px 26px 26px; background:linear-gradient(135deg, #5B7DB1 0%, #8FA7C9 50%, #C9B9A6 100%); border:2px solid var(--ink); box-shadow:6px 6px 0 var(--ink); overflow:hidden; }
+.desk::before { content:""; position:absolute; left:0; right:0; top:0; height:22px; background:rgba(15,25,45,.35); }
+.desk::after { content:"● ● ●"; position:absolute; left:12px; top:2px; color:rgba(255,255,255,.7); font-size:11px; letter-spacing:2px; }
+.desk img { width:100%; display:block; filter:drop-shadow(0 6px 14px rgba(0,0,0,.18)); }
+.hero .stamp { position:absolute; right:22px; bottom:14px; font-size:13px; }
+
+section { padding:58px 0; }
+h2 { font-size:34px; letter-spacing:-.04em; margin:0 0 8px; font-weight:900; }
+.sec-sub { color:var(--sub); margin:0 0 28px; font-size:16.5px; }
+.num { font-family:inherit; color:var(--blue); font-weight:900; margin-right:6px; }
+
+/* features */
+.feats { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+.feat { background:var(--card); border:2px solid var(--ink); border-radius:16px; padding:18px 18px 16px; box-shadow:4px 4px 0 var(--ink); }
+.feat .ic { font-size:28px; }
+.feat h3 { margin:8px 0 6px; font-size:17px; letter-spacing:-.02em; }
+.feat p { margin:0; font-size:14px; color:var(--sub); }
+
+/* themes */
+.tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.tabs button { font:inherit; font-weight:800; font-size:14.5px; border:2px solid var(--ink); background:#fff; color:var(--ink); border-radius:999px; padding:7px 15px; cursor:pointer; }
+.tabs button.on { background:var(--ink); color:#fff; }
+.show { display:grid; grid-template-columns:1.4fr 1fr; gap:28px; align-items:center; }
+.show .desk { padding:30px 22px 20px; }
+.show .desk img { transition:opacity .2s; }
+.palette { display:flex; flex-wrap:wrap; gap:7px; margin:14px 0 8px; }
+.palette i { width:30px; height:30px; border-radius:9px; border:1.5px solid rgba(0,0,0,.15); display:inline-block; position:relative; }
+.palette i::after { content:""; position:absolute; right:3px; bottom:3px; width:8px; height:8px; border-radius:50%; background:var(--a); }
+
+/* split */
+.split { display:grid; grid-template-columns:.85fr 1.15fr; gap:40px; align-items:center; }
+.split img.v { width:100%; max-width:380px; display:block; margin:0 auto; filter:drop-shadow(0 8px 20px rgba(30,58,102,.2)); }
+.list { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+.list li { background:#fff; border:1.5px solid var(--grid); border-radius:14px; padding:13px 16px; font-size:15px; }
+.list li b { display:block; font-size:16px; margin-bottom:2px; }
+kbd { background:#fff; border:1.5px solid var(--ink); border-bottom-width:3px; border-radius:6px; padding:0 7px; font-family:inherit; font-size:13px; font-weight:800; }
+
+/* steps */
+.steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; counter-reset:s; }
+.step { background:#fff; border:2px solid var(--ink); border-radius:16px; padding:20px; box-shadow:4px 4px 0 var(--ink); position:relative; }
+.step::before { counter-increment:s; content:counter(s); position:absolute; top:-16px; left:16px; width:34px; height:34px; border-radius:50%; background:var(--blue); color:#fff; font-weight:900; display:grid; place-items:center; border:2px solid var(--ink); }
+.step h3 { margin:8px 0 6px; font-size:17px; }
+.step p { margin:0; font-size:14.5px; color:var(--sub); }
+.note { margin-top:20px; background:#FFF8D6; border:2px dashed #C9A100; border-radius:14px; padding:14px 18px; font-size:14.5px; }
+.note b { color:#7A5E00; }
+
+/* faq */
+details { background:#fff; border:2px solid var(--ink); border-radius:14px; padding:0 18px; margin-bottom:10px; }
+summary { cursor:pointer; font-weight:800; font-size:16px; padding:14px 0; list-style:none; display:flex; align-items:center; gap:10px; }
+summary::-webkit-details-marker { display:none; }
+summary::before { content:"Q"; color:#fff; background:var(--blue); border-radius:7px; width:24px; height:24px; display:grid; place-items:center; font-size:13px; flex:0 0 auto; }
+details[open] summary { border-bottom:1.5px dashed var(--grid); }
+details p { margin:12px 0 16px; color:var(--sub); font-size:15px; }
+code { background:#EEF3FC; border-radius:6px; padding:1px 7px; font-size:13.5px; color:var(--ink); }
+
+.final { text-align:center; padding:66px 0 70px; }
+.final h2 { font-size:38px; }
+footer { border-top:1.5px solid var(--grid); background:rgba(255,255,255,.7); padding:26px 0 34px; font-size:13.5px; color:var(--sub); }
+footer .wrap { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+footer .stamp { margin-left:auto; }
+
+@media (max-width:900px) {
+  .hero .wrap, .show, .split { grid-template-columns:1fr; }
+  .feats { grid-template-columns:repeat(2, 1fr); }
+  .steps { grid-template-columns:1fr; gap:26px; }
+  h1 { font-size:40px; }
+  nav .links { display:none; }
+  nav .btn { margin-left:auto; }
+}
+@media (max-width:520px) { .feats { grid-template-columns:1fr; } h1 { font-size:34px; } }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><img src="img/icon.png" alt="">쌤의 하루칸</a>
+  <div class="links"><a href="#features">기능</a><a href="#themes">테마</a><a href="#howto">쓰는 법</a><a href="#install">설치</a><a href="#faq">자주 묻는 질문</a></div>
+  <a class="btn sm pri dl" href="#">⬇ 내려받기</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="kicker">🗓 선생님 바탕화면용 달력 & 메모지</span>
+    <h1>오늘 할 일,<br><em>하루 한 칸</em>에<br>붙여 두세요</h1>
+    <p class="lead">바탕화면 한쪽에 달력과 메모지를 붙여 두고, 날짜를 누르면 그날 메모가 바로 열립니다. 줄 앞 네모 하나로 할 일까지 챙겨요.</p>
+    <div class="cta">
+      <a class="btn pri dl" href="#">⬇ 설치판 내려받기</a>
+      <a class="btn dl" href="#">무설치판(portable)</a>
+    </div>
+    <div class="meta"><span>Windows 10·11</span><span>무료</span><span>인터넷 전송 없음</span><span>켤 때 자동 실행</span></div>
+  </div>
+  <div class="desk"><img src="img/hero.png" alt="쌤의 하루칸 달력과 메모지 화면"><span class="stamp">made by junjunT</span></div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>이런 걸 할 수 있어요</h2>
+  <p class="sec-sub">복잡한 일정 앱 대신, 늘 눈앞에 있는 종이 달력처럼.</p>
+  <div class="feats">
+    <div class="feat"><div class="ic">📅</div><h3>날짜별 메모</h3><p>달력에서 날짜를 누르면 메모지가 그날 메모로 바뀌어요. 메모가 있는 날엔 점이 붙습니다.</p></div>
+    <div class="feat"><div class="ic">☑️</div><h3>줄마다 할 일</h3><p>줄 앞 네모를 누르면 그 줄이 할 일이 돼요. 일반 글과 할 일을 섞어 쓸 수 있어요.</p></div>
+    <div class="feat"><div class="ic">⏰</div><h3>다가오는 할 일</h3><p>오늘·내일·모레 할 일을 메모지 아래에 모아 보여 주고, 바로 체크할 수 있어요.</p></div>
+    <div class="feat"><div class="ic">🌸</div><h3>계절 테마 · 16색</h3><p>봄·여름·가을·겨울 테마가 달에 맞춰 바뀌고, 달력·메모지 색을 따로 고를 수 있어요.</p></div>
+    <div class="feat"><div class="ic">🧭</div><h3>크기와 배치</h3><p>가로·세로·달력만·메모만. 달력과 메모지 크기를 따로 정하고, 떼어서 따로 옮길 수도 있어요.</p></div>
+    <div class="feat"><div class="ic">🐻</div><h3>제목 옆 사진</h3><p>'12월' 옆에 좋아하는 그림을 넣고 동그라미·하트·별 모양으로 꾸며요.</p></div>
+    <div class="feat"><div class="ic">🗒</div><h3>여러 메모장</h3><p>자유 메모장을 몇 개든 붙이고, 각각 색·크기·위치·이름을 따로 정해요.</p></div>
+    <div class="feat"><div class="ic">💾</div><h3>백업과 이전</h3><p>메모와 설정을 파일 하나로 백업해 다른 컴퓨터로 옮겨요. 날마다 자동 백업도 남아요.</p></div>
+  </div>
+</div></section>
+
+<section id="themes"><div class="wrap">
+  <h2>계절마다 옷을 갈아입어요</h2>
+  <p class="sec-sub">테마를 고르면 달력과 메모지 색이 함께 바뀝니다. 빨간 날·대체공휴일도 알아서 표시해요.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="show">
+    <div class="desk"><img id="themeImg" src="img/spring.png" alt="테마 미리보기"></div>
+    <div>
+      <h3 id="themeName" style="font-size:22px;margin:0 0 6px"></h3>
+      <p id="themeDesc" style="color:var(--sub);margin:0"></p>
+      <div class="palette" id="pal"></div>
+      <p style="font-size:13.5px;color:var(--sub);margin:6px 0 0">달력 색 · 메모지 색은 16가지 중에서 따로따로 고를 수 있어요. 원고지 블루와 팝아트도 들어 있어요.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="howto"><div class="wrap split">
+  <img class="v" src="img/vertical.png" alt="세로 배치와 자유 메모장">
+  <div>
+    <h2>쓰는 법은 세 가지만 기억하세요</h2>
+    <p class="sec-sub">모든 설정은 위젯을 <b>마우스 오른쪽 버튼</b>으로 누르면 나와요.</p>
+    <ul class="list">
+      <li><b>① 날짜 누르기</b>달력에서 날짜를 누르면 메모지가 그날로 바뀌어요. 마우스 휠을 굴리면 달이 넘어가요.</li>
+      <li><b>② 네모 누르기</b>줄 앞 네모 → 할 일, 한 번 더 → 완료 ✓. 네모를 오른쪽 클릭하면 일반 글로 돌아가요.</li>
+      <li><b>③ 오른쪽 클릭</b>테마·색·배치·크기·사진·메모장 추가·항상 위에·투명도·설정·위젯 끄기가 모두 여기에.</li>
+      <li><kbd>Enter</kbd> 다음 줄(할 일 줄에선 다음 할 일) · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 할 일 켜고 끄기 · <kbd>[ ]</kbd> 입력하면 할 일로</li>
+      <li>위쪽 띠를 끌면 옮겨지고, 오른쪽 아래 모서리를 끌면 크기가 바뀌어요.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>설치는 1분이면 끝</h2>
+  <p class="sec-sub">설치판은 컴퓨터를 켤 때 자동으로 켜지고, 무설치판은 USB에 넣어 다닐 수 있어요.</p>
+  <div class="steps">
+    <div class="step"><h3>내려받기</h3><p><b>설치판</b> <code>SsamHaruKan-Setup.exe</code> 또는 <b>무설치판</b> <code>SsamHaruKan-portable.exe</code>를 받아요.</p></div>
+    <div class="step"><h3>실행하기</h3><p>받은 파일을 두 번 누르면 바로 설치되고, 화면 오른쪽 위에 달력과 메모지가 떠요.</p></div>
+    <div class="step"><h3>붙여 쓰기</h3><p>원하는 자리로 옮기고 오른쪽 클릭으로 테마를 골라요. 다음부터는 켤 때 자동으로 나타나요.</p></div>
+  </div>
+  <div class="note"><b>🛡 파란 "Windows의 PC 보호" 창이 뜨면?</b> 서명이 없는 개인 제작 프로그램이라 처음 한 번 뜰 수 있어요. <b>추가 정보 → 실행</b>을 누르면 됩니다. 학교 PC는 보안 정책으로 막힐 수 있어요.</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>자주 묻는 질문</h2>
+  <p class="sec-sub">&nbsp;</p>
+  <details><summary>메모는 어디에 저장되나요? 인터넷으로 보내지나요?</summary><p>메모와 설정은 이 컴퓨터의 <code>%APPDATA%\SsamHaruKan</code> 폴더에만 저장되고, 인터넷으로 보내지 않아요. 설정 창의 <b>메모·그림 저장 폴더 열기</b>로 바로 열 수 있어요.</p></details>
+  <details><summary>다른 컴퓨터로 메모를 옮기고 싶어요.</summary><p>설정 창에서 <b>메모 백업하기</b>로 파일 하나를 만들고, 새 컴퓨터에서 <b>백업 불러오기</b>로 열면 돼요. 불러오기 전 메모는 backups 폴더에 따로 남겨 둡니다.</p></details>
+  <details><summary>위젯이 안 보여요.</summary><p>작업 표시줄 오른쪽(트레이)의 쌤의 하루칸 아이콘을 누르면 다시 나타나요. <kbd>Win</kbd>+<kbd>D</kbd>(바탕화면 보기)를 누르면 다른 창과 함께 숨겨지니, 늘 보이게 하려면 오른쪽 클릭 메뉴에서 <b>항상 위에 보이기</b>를 켜 주세요.</p></details>
+  <details><summary>위젯을 끄거나 자동 실행을 멈추려면?</summary><p>오른쪽 클릭 → <b>위젯 끄기</b>로 꺼요. 컴퓨터를 켤 때 안 나오게 하려면 설정 창에서 <b>컴퓨터를 켤 때마다 자동으로 켜기</b>를 해제하세요.</p></details>
+  <details><summary>새 버전은 어떻게 설치하나요?</summary><p>새 설치 파일을 그대로 실행하면 덮어써져요. 메모와 설정은 그대로 남아요.</p></details>
+  <details><summary>완전히 지우려면?</summary><p>Windows 설정 → 앱에서 「쌤의 하루칸」을 제거해요. 메모까지 지우려면 <code>%APPDATA%\SsamHaruKan</code> 폴더도 지워 주세요.</p></details>
+  <details><summary>공휴일은 언제까지 나오나요?</summary><p>2024~2030년 공휴일과 대체공휴일(노동절·제헌절 포함)을 자동으로 계산해 빨간 날로 표시해요.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>오늘부터, 하루 한 칸씩.</h2>
+  <p class="sec-sub">무료로 내려받아 바탕화면에 붙여 보세요.</p>
+  <div class="cta" style="justify-content:center"><a class="btn pri dl" href="#">⬇ 쌤의 하루칸 내려받기</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="img/icon.png" alt="" width="28" height="28">
+  <span>쌤의 하루칸 · Windows 10·11용 바탕화면 달력 & 메모지<br>링크는 자유롭게 공유해 주세요.</span>
+  <span class="stamp">made by junjunT</span>
+</div></footer>
+
+<script>
+/* ▼ GitHub 저장소 이름만 바꾸면 내려받기 버튼이 모두 연결돼요 */
+const REPO = 'junjunteacher/harucan';
+document.querySelectorAll('.dl').forEach(a => { a.href = 'https://github.com/' + REPO + '/releases/latest'; a.target = '_blank'; a.rel = 'noopener'; });
+
+const THEMES = [
+  { k:'spring', n:'🌸 봄', d:'벚꽃 달력과 연두 메모지. 제목 옆 사진을 하트 모양으로 꾸민 모습이에요.', c:[['#FFE4EC','#E2628B'],['#EAF6D0','#6FA32B']] },
+  { k:'summer', n:'🌻 여름', d:'하늘색 달력과 레몬 메모지로 시원하게.', c:[['#DDEFFF','#2F86D6'],['#FFF3B0','#C99700']] },
+  { k:'autumn', n:'🍁 가을', d:'복숭아빛 달력과 모래색 메모지로 따뜻하게.', c:[['#FFE2D3','#E9724C'],['#F2E7D5','#A9773F']] },
+  { k:'hero', n:'❄️ 겨울', d:'눈빛 달력과 라벤더 메모지. 12~2월에는 자동으로 이 테마가 돼요.', c:[['#F3F7FB','#4D7FB0'],['#ECE5FF','#7B61D9']] },
+  { k:'wongo', n:'📝 원고지 블루', d:'원고지 칸이 비치는 파란 테마. 국어 선생님 책상에 딱.', c:[['#F4F8FF','#2F6FDB']] },
+  { k:'pop', n:'💥 팝아트', d:'노란 바탕에 굵은 테두리와 그림자. 눈에 확 띄어요.', c:[['#FFE45C','#FF3D7F']] },
+  { k:'night', n:'🌙 밤하늘·초콜릿', d:'어두운 바탕화면에 어울리는 짙은 색 조합.', c:[['#243049','#FFD36B'],['#45352E','#F4A87A']] }
+];
+const ALL = [['#FFF8E7','#E0913A'],['#FFF3B0','#C99700'],['#FFE2D3','#E9724C'],['#FFE4EC','#E2628B'],['#ECE5FF','#7B61D9'],['#DDEFFF','#2F86D6'],['#DAF4EA','#22A57A'],['#EAF6D0','#6FA32B'],['#F2E7D5','#A9773F'],['#F3F7FB','#4D7FB0'],['#FFFFFF','#5B6272'],['#E9EAEE','#5B6272'],['#F4F8FF','#2F6FDB'],['#FFE45C','#FF3D7F'],['#243049','#FFD36B'],['#45352E','#F4A87A']];
+const tabs = document.getElementById('tabs'), img = document.getElementById('themeImg');
+function pick(i) {
+  const t = THEMES[i];
+  tabs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', i === j));
+  img.style.opacity = 0; setTimeout(() => { img.src = 'img/' + t.k + '.png'; img.onload = () => img.style.opacity = 1; }, 150);
+  document.getElementById('themeName').textContent = t.n;
+  document.getElementById('themeDesc').textContent = t.d;
+  document.getElementById('pal').innerHTML = ALL.map(([b, a]) => `<i style="background:${b};--a:${a};${t.c.some(c => c[0] === b) ? 'outline:2.5px solid #1E3A66;outline-offset:2px' : ''}"></i>`).join('');
+}
+THEMES.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t.n; b.onclick = () => pick(i); tabs.appendChild(b); });
+pick(0);
+THEMES.forEach(t => { const p = new Image(); p.src = 'img/' + t.k + '.png'; });
+</script>
+</body>
+</html>
